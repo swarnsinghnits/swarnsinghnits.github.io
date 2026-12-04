@@ -1,750 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swarn Kumar Singh - Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: #e0e0e0;
-            background: #0a0a0a;
-            overflow-x: hidden;
-        }
-
-        /* Animated Background */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .bg-animation::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 107, 107, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(72, 219, 251, 0.15) 0%, transparent 50%);
-            animation: floatOrbs 20s ease-in-out infinite;
-        }
-
-        @keyframes floatOrbs {
-            0%, 100% { transform: translate(0, 0); }
-            33% { transform: translate(50px, -50px); }
-            66% { transform: translate(-30px, 30px); }
-        }
-
-        /* Hero Section */
-        header {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            padding: 2rem;
-        }
-
-        .hero-content {
-            z-index: 10;
-        }
-
-        .hero-content h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 800;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero-content .tagline {
-            font-size: clamp(1.2rem, 3vw, 2rem);
-            color: #a0a0a0;
-            margin-bottom: 2rem;
-            animation: fadeInUp 1s ease-out 0.2s both;
-        }
-
-        .hero-content .subtitle {
-            font-size: clamp(1rem, 2vw, 1.3rem);
-            color: #707070;
-            margin-bottom: 3rem;
-            animation: fadeInUp 1s ease-out 0.4s both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s ease-out 0.6s both;
-        }
-
-        .btn {
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-3px);
-        }
-
-        /* Scroll Indicator */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-            40% { transform: translateX(-50%) translateY(-10px); }
-            60% { transform: translateX(-50%) translateY(-5px); }
-        }
-
-        .scroll-indicator::before {
-            content: '↓';
-            font-size: 2rem;
-            color: #667eea;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        /* Section Styles */
-        section {
-            padding: 6rem 2rem;
-            position: relative;
-        }
-
-        .section-title {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
-            margin-bottom: 3rem;
-            text-align: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* About Section */
-        .about-content {
-            max-width: 900px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 3rem;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 1.2rem;
-            line-height: 1.8;
-            transition: transform 0.3s ease;
-        }
-
-        .about-content:hover {
-            transform: translateY(-5px);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .stat-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-10px);
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat-label {
-            color: #a0a0a0;
-            margin-top: 0.5rem;
-        }
-
-        /* Experience Cards */
-        .experience-grid {
-            display: grid;
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .experience-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2.5rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .experience-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 5px;
-            height: 100%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .experience-card:hover {
-            transform: translateX(10px);
-            border-color: rgba(102, 126, 234, 0.5);
-            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
-        }
-
-        .experience-card h3 {
-            font-size: 1.8rem;
-            color: #fff;
-            margin-bottom: 0.5rem;
-        }
-
-        .experience-card .company {
-            color: #667eea;
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .experience-card .date {
-            color: #888;
-            font-style: italic;
-            margin-bottom: 1rem;
-        }
-
-        .experience-card ul {
-            list-style: none;
-            margin-top: 1rem;
-        }
-
-        .experience-card ul li {
-            padding-left: 1.5rem;
-            margin-bottom: 0.8rem;
-            position: relative;
-            line-height: 1.6;
-        }
-
-        .experience-card ul li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: #667eea;
-            font-weight: bold;
-        }
-
-        /* Skills Section */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
-
-        .skill-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2rem 1rem;
-            border-radius: 15px;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            cursor: default;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-10px);
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
-            border-color: rgba(102, 126, 234, 0.5);
-            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
-        }
-
-        .skill-card .skill-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .skill-card .skill-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #fff;
-        }
-
-        /* Education Section */
-        .education-grid {
-            display: grid;
-            gap: 2rem;
-            margin-top: 3rem;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .education-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2.5rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .education-card:hover {
-            transform: scale(1.02);
-            border-color: rgba(102, 126, 234, 0.5);
-            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
-        }
-
-        .education-card h3 {
-            font-size: 1.8rem;
-            color: #fff;
-            margin-bottom: 0.5rem;
-        }
-
-        .education-card .institution {
-            color: #667eea;
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Awards Section */
-        .awards-grid {
-            display: grid;
-            gap: 2rem;
-            margin-top: 3rem;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .award-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2.5rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .award-card::before {
-            content: '🏆';
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            font-size: 3rem;
-            opacity: 0.2;
-        }
-
-        .award-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 215, 0, 0.5);
-            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.2);
-        }
-
-        .award-card h3 {
-            font-size: 1.8rem;
-            color: #ffd700;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .contact-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 2rem;
-            border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .contact-card:hover {
-            transform: translateY(-10px);
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
-            border-color: rgba(102, 126, 234, 0.5);
-        }
-
-        .contact-card .icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .contact-card h3 {
-            color: #fff;
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-card a {
-            color: #667eea;
-            text-decoration: none;
-            transition: color 0.3s ease;
-            word-break: break-all;
-        }
-
-        .contact-card a:hover {
-            color: #764ba2;
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(0, 0, 0, 0.5);
-            padding: 3rem 2rem;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        footer p {
-            color: #888;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 300px;
-            }
-
-            section {
-                padding: 4rem 1rem;
-            }
-
-            .about-content {
-                padding: 2rem;
-            }
-
-            .experience-card, .education-card, .award-card {
-                padding: 2rem;
-            }
-        }
-
-        /* Smooth scroll */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Selection color */
-        ::selection {
-            background: rgba(102, 126, 234, 0.3);
-            color: #fff;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Swarn Kumar Singh - Senior Software Engineer at Microsoft. Engineering, resume and LinkedIn reviews, career positioning, software engineering interview preparation, and mock interviews.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Swarn Kumar Singh | Senior Software Engineer & Career Services</title>
+  <style>
+    :root{--bg:#f7f9fc;--surface:#fff;--ink:#111827;--muted:#5f6b7a;--line:#e5eaf1;--blue:#2563eb;--blue2:#1d4ed8;--dark:#0b1220;--soft:#eef4ff;--max:1120px}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65} a{color:inherit} .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    nav{position:sticky;top:0;z-index:50;background:rgba(247,249,252,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(229,234,241,.9)} .nav-inner{height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;text-decoration:none}.nav-links{display:flex;gap:22px;align-items:center;font-size:.95rem}.nav-links a{text-decoration:none;color:#374151}.nav-links a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:.2s ease}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 25px rgba(37,99,235,.18)}.btn-primary:hover{background:var(--blue2)}.btn-secondary{background:#fff;border-color:var(--line)}
+    .hero{padding:110px 0 90px;background:linear-gradient(180deg,#fff 0%,#f7f9fc 100%)} .eyebrow{color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}.hero h1{font-size:clamp(3rem,8vw,5.8rem);line-height:.98;letter-spacing:-.055em;margin:18px 0 24px;max-width:930px}.hero-title{font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:700;color:#253247;margin:0 0 12px}.hero-sub{font-size:clamp(1.05rem,2vw,1.25rem);max-width:790px;color:var(--muted);margin:0 0 32px}.actions{display:flex;flex-wrap:wrap;gap:12px}.micro{margin-top:18px;color:#788391;font-size:.93rem}
+    section{padding:88px 0}.section-kicker{color:var(--blue);font-weight:800;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}.section-title{font-size:clamp(2rem,4vw,3.15rem);letter-spacing:-.035em;line-height:1.08;margin:10px 0 18px}.section-lead{font-size:1.12rem;color:var(--muted);max-width:760px;margin-bottom:38px}.surface{background:var(--surface);border:1px solid var(--line);border-radius:18px}.about-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:24px}.about-copy{padding:34px;font-size:1.08rem}.about-copy p:first-child{margin-top:0}.about-copy p:last-child{margin-bottom:0}.quick{padding:28px}.quick strong{display:block;font-size:1.05rem;margin-bottom:15px}.quick ul{padding:0;margin:0;list-style:none}.quick li{padding:12px 0;border-top:1px solid var(--line);color:var(--muted)}
+    .journey{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.journey-card{padding:24px;position:relative;overflow:hidden}.journey-card:before{content:"";height:4px;position:absolute;left:0;right:0;top:0;background:var(--blue)}.journey-card .year{font-size:.82rem;color:var(--muted)}.journey-card h3{margin:8px 0 2px;font-size:1.35rem}.journey-card p{margin:0;color:var(--muted)}
+    .dark{background:var(--dark);color:#f8fafc}.dark .section-lead,.dark .muted{color:#adbacb}.expertise{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.expertise article{padding:25px;border:1px solid #263247;border-radius:16px;background:#111a2a}.expertise h3{margin:0 0 9px}.expertise p{margin:0;color:#adbacb;font-size:.95rem}.highlight{margin-top:26px;padding:25px;border:1px solid #263247;border-radius:16px;background:#111a2a}.highlight a{color:#93b4ff}
+    .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.service{padding:30px}.service .num{color:var(--blue);font-weight:800}.service h3{font-size:1.45rem;margin:10px 0}.service p{color:var(--muted)}.service ul{padding-left:20px;color:#394659}.service .service-link{display:inline-block;color:var(--blue);font-weight:800;text-decoration:none;margin-top:8px}.service-featured{border-color:#bdd0ff;box-shadow:0 10px 35px rgba(37,99,235,.08)}
+    .audience{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.audience div{padding:24px}.audience h3{margin:0 0 8px}.audience p{margin:0;color:var(--muted);font-size:.95rem}
+    .method{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{padding:25px}.step span{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;background:var(--soft);color:var(--blue);font-weight:900}.step h3{margin:16px 0 8px}.step p{margin:0;color:var(--muted)}
+    .problems{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.quote{padding:24px;font-size:1.05rem;font-weight:650;background:#fff;border:1px solid var(--line);border-radius:14px}.quote:before{content:'“';color:var(--blue);font-size:1.5rem}.quote:after{content:'”';color:var(--blue);font-size:1.5rem}
+    .expect-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.expect{padding:30px}.expect h3{margin-top:0}.checks,.crosses{list-style:none;padding:0;margin:0}.checks li,.crosses li{padding:8px 0;color:#445064}.checks li:before{content:"✓";color:#159447;font-weight:900;margin-right:10px}.crosses li:before{content:"×";color:#c43d3d;font-weight:900;margin-right:10px}
+    .cta{padding:54px;background:linear-gradient(135deg,#173d8f,#2563eb);border-radius:24px;color:#fff;text-align:center}.cta h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:0 0 14px}.cta p{color:#e0e9ff;max-width:660px;margin:0 auto 28px}.cta .btn-secondary{border-color:#fff;background:#fff;color:#173d8f}
+    footer{padding:40px 0;border-top:1px solid var(--line);background:#fff}.footer-row{display:flex;justify-content:space-between;gap:30px;align-items:center}.socials{display:flex;gap:18px;flex-wrap:wrap}.socials a{color:#4b5563;text-decoration:none}.socials a:hover{color:var(--blue)}.small{font-size:.9rem;color:#7a8491}
+    @media(max-width:900px){.nav-links a:not(.book){display:none}.about-grid,.expect-grid{grid-template-columns:1fr}.journey,.expertise,.audience,.method{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:640px){.wrap{width:min(100% - 28px,var(--max))}.hero{padding:78px 0 65px}.hero h1{font-size:3.15rem}.actions{flex-direction:column}.actions .btn{width:100%}.journey,.expertise,.service-grid,.audience,.method,.problems{grid-template-columns:1fr}section{padding:66px 0}.footer-row{align-items:flex-start;flex-direction:column}.nav-inner{height:62px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
 </head>
 <body>
-    <div class="bg-animation"></div>
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Swarn Singh</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary book" href="https://topmate.io/swarn_ks" target="_blank" rel="noopener">Book a Session</a>
+      </div>
+    </div>
+  </nav>
 
-    <header>
-        <div class="hero-content">
-            <h1>Swarn Kumar Singh</h1>
-            <p class="tagline">Software Development Engineer-II (L5)</p>
-            <p class="subtitle">Embedded Systems & Wireless Networking Specialist | Building connectivity solutions for millions of devices</p>
-            <div class="cta-buttons">
-                <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                <a href="#experience" class="btn btn-secondary">View My Work</a>
-            </div>
+  <main id="top">
+    <header class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Senior Software Engineer · Hyderabad, India</div>
+        <h1>Swarn Kumar Singh</h1>
+        <p class="hero-title">Senior Software Engineer @ Microsoft · Ex-Amazon · Qualcomm · IBM · NIT Silchar</p>
+        <p class="hero-sub">I build complex systems and help professionals position themselves for their next career move through structured resume reviews, LinkedIn reviews, career positioning, and software engineering interview preparation.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#services">Explore Career Services</a>
+          <a class="btn btn-secondary" href="#engineering">Explore My Engineering Journey</a>
         </div>
-        <div class="scroll-indicator"></div>
+        <div class="micro">Resume Review · LinkedIn Review · Career Positioning · Interview Preparation · Mock Interviews</div>
+      </div>
     </header>
 
     <section id="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <p>Embedded Systems & Wireless Networking Engineer with 8+ years of experience specializing in Wi-Fi, Linux Kernel, Device Drivers, and Middleware. I'm passionate about building low-level systems that power connectivity for millions of devices worldwide.</p>
-                <p style="margin-top: 1rem;">Currently at Amazon Device OS Team, I focus on designing and developing connectivity solutions for Amazon devices including Fire TV products. My expertise spans low-level memory management, Layer 2/3 Networking, system design, and delivering low-latency, high-reliability connectivity solutions.</p>
-            </div>
-
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-number">8+</div>
-                    <div class="stat-label">Years Experience</div>
-                </div>
-                <!--<div class="stat-card">
-                    <div class="stat-number">67%</div>
-                    <div class="stat-label">Connection Time Reduction</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-number">30%</div>
-                    <div class="stat-label">Interference Reduction</div>
-                </div>-->
-            </div>
+      <div class="wrap">
+        <div class="section-kicker">About</div>
+        <h2 class="section-title">Engineer first. Practical career guidance alongside it.</h2>
+        <div class="about-grid">
+          <div class="surface about-copy">
+            <p>I'm a Senior Software Engineer at Microsoft with 9+ years of experience across Microsoft, Amazon, Qualcomm and IBM.</p>
+            <p>My engineering career has covered operating systems, virtualization, wireless networking, Android, Linux, device drivers, systems programming and low-level debugging.</p>
+            <p>Alongside engineering, I work 1:1 with professionals who want an independent second opinion on how they are positioning themselves for their next move, whether that means changing companies, industries, roles, geographies, or preparing for technical interviews.</p>
+          </div>
+          <aside class="surface quick">
+            <strong>At a glance</strong>
+            <ul>
+              <li>9+ years in software engineering</li>
+              <li>Microsoft · Amazon · Qualcomm · IBM</li>
+              <li>B.Tech, NIT Silchar</li>
+              <li>Based in Hyderabad, India</li>
+            </ul>
+          </aside>
         </div>
+      </div>
     </section>
 
     <section id="experience">
-        <div class="container">
-            <h2 class="section-title">Professional Experience</h2>
-            <div class="experience-grid">
-                <div class="experience-card">
-                    <h3>Software Development Engineer-II (L5)</h3>
-                    <p class="company">Amazon India Pvt Ltd</p>
-                    <p class="date">April 2024 - Present | Hyderabad, India</p>
-                    <ul>
-                        <li>Member of Amazon Device OS Team, responsible for design and development of connectivity solutions powering Amazon devices including Fire TV products</li>
-                        <li>Implemented DHCP IPv4 Renewal Offload in STR mode, eliminating false expiry incidents across FOS7 devices and improving customer connectivity experience</li>
-                        <li>Optimized DHCP timer handling in application layer, ensuring smooth wake transitions and reducing reconnection time</li>
-                        <li>Enabled DFS on MT7668, MT7663 (FOS7) and MT7663 (FOS6) chipsets, increasing available spectrum and reducing interference by ~30%</li>
-                    </ul>
-                </div>
-
-                <div class="experience-card">
-                    <h3>Senior Engineer</h3>
-                    <p class="company">Qualcomm India Pvt Ltd</p>
-                    <p class="date">February 2019 - April 2024 | Hyderabad, India</p>
-                    <ul>
-                        <li>Member of Qualcomm WLAN development team, optimized Wi-Fi protocols and device drivers, contributing to advanced wireless features for next-generation Android mobile devices</li>
-                        <li>Led design of QoS-R2 Wi-Fi Alliance mechanism, prioritizing latency-sensitive traffic and reducing lag by up to 20% in internal benchmarks</li>
-                        <li>Developed Stream Classification Service (SCS) for IP flow QoS, enhancing user experience for 5G-integrated Wi-Fi and improving streaming workload performance</li>
-                        <li>Designed and developed "Quick Connection" for Wi-Fi, optimizing scan algorithms to reduce connection time by 67% (from 3s to 1s)</li>
-                        <li>Architected new Java framework service infrastructure parallel to Wi-Fi, enabling seamless integration of Qualcomm WLAN features without altering AOSP</li>
-                        <li>Built QtiWifiService application for end-to-end testing and validation of WLAN features, improving reliability and accelerating development cycles</li>
-                        <li>Developed NAN-R3 app with BLE, scaling from single to multi-publisher-subscriber models</li>
-                        <li>Enhanced PNO scan to prioritize saved channels, improving reconnection time by ~25%</li>
-                        <li>Enabled Tri-Band Wi-Fi (2GHz, 5GHz, 6GHz) for station and hotspot modes</li>
-                    </ul>
-                </div>
-
-                <div class="experience-card">
-                    <h3>Application Developer</h3>
-                    <p class="company">IBM India Pvt Ltd</p>
-                    <p class="date">September 2017 - January 2019 | Chennai, India</p>
-                    <ul>
-                        <li>Worked on enterprise application development and system integration projects</li>
-                        <li>Contributed to software design and development lifecycle</li>
-                    </ul>
-                </div>
-            </div>
+      <div class="wrap">
+        <div class="section-kicker">Career Journey</div>
+        <h2 class="section-title">Built across different products, platforms and engineering environments.</h2>
+        <p class="section-lead">A concise view of my professional journey. For detailed role history and current experience, see LinkedIn.</p>
+        <div class="journey">
+          <article class="surface journey-card"><div class="year">2026 → Present</div><h3>Microsoft</h3><p>Senior Software Engineer</p></article>
+          <article class="surface journey-card"><div class="year">2024 → 2026</div><h3>Amazon</h3><p>Software Development Engineer II</p></article>
+          <article class="surface journey-card"><div class="year">2019 → 2024</div><h3>Qualcomm</h3><p>Senior Engineer / Software Engineer</p></article>
+          <article class="surface journey-card"><div class="year">2017 → 2019</div><h3>IBM</h3><p>Application Developer</p></article>
         </div>
+        <div style="margin-top:22px"><a class="btn btn-secondary" href="https://linkedin.com/in/swarnsinghnits-950115" target="_blank" rel="noopener">View full experience on LinkedIn</a></div>
+      </div>
     </section>
 
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-container">
-                <div class="skill-card">
-                    <div class="skill-icon">🐧</div>
-                    <div class="skill-name">Linux Kernel</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">💻</div>
-                    <div class="skill-name">C/C++</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">📡</div>
-                    <div class="skill-name">Wi-Fi/802.11</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🔧</div>
-                    <div class="skill-name">Device Drivers</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">☕</div>
-                    <div class="skill-name">Java</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🤖</div>
-                    <div class="skill-name">Android/AOSP</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🌐</div>
-                    <div class="skill-name">Networking</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">⚡</div>
-                    <div class="skill-name">DHCP/QoS</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🔄</div>
-                    <div class="skill-name">CI/CD</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">💾</div>
-                    <div class="skill-name">Memory Mgmt</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🔌</div>
-                    <div class="skill-name">Embedded Sys</div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🛠️</div>
-                    <div class="skill-name">System Design</div>
-                </div>
-            </div>
+    <section class="dark" id="engineering">
+      <div class="wrap">
+        <div class="section-kicker">Engineering</div>
+        <h2 class="section-title">Systems work, from connectivity to virtualization.</h2>
+        <p class="section-lead">My background spans low-level systems, platform engineering and connectivity, with an emphasis on reliability, performance and debugging complex technical problems.</p>
+        <div class="expertise">
+          <article><h3>Systems & Virtualization</h3><p>Windows · Hyper-V · Virtualization · Debugging</p></article>
+          <article><h3>Systems Programming</h3><p>C/C++ · Linux Kernel · Device Drivers · Memory Management</p></article>
+          <article><h3>Connectivity</h3><p>Wi-Fi / 802.11 · Networking · DHCP · QoS</p></article>
+          <article><h3>Platforms</h3><p>Windows · Linux · Android · AOSP</p></article>
         </div>
+        <div class="highlight"><strong>Open-source work:</strong> Qualcomm Wi-Fi framework work is available in the <a href="https://github.com/quic/wifi-commonsys/tree/android-v-latest" target="_blank" rel="noopener">wifi-commonsys repository</a>.</div>
+      </div>
     </section>
 
-    <section id="education">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
-            <div class="education-grid">
-                <div class="education-card">
-                    <h3>B.Tech in Electronics & Communication Engineering</h3>
-                    <p class="institution">National Institute of Technology, Silchar</p>
-                    <p class="date">August 2013 - May 2017</p>
-                    <p>GPA: 75.2%</p>
-                </div>
-            </div>
+    <section id="services">
+      <div class="wrap">
+        <div class="section-kicker">Career Services</div>
+        <h2 class="section-title">Your experience may be strong. The way it is positioned matters too.</h2>
+        <p class="section-lead">I focus on understanding where you are today, where you're trying to go next, and whether your resume, LinkedIn profile and interview preparation make that direction clear.</p>
+        <div class="service-grid">
+          <article class="surface service service-featured"><span class="num">01</span><h3>Resume + LinkedIn Review</h3><p>For graduates and experienced professionals who want a structured second opinion on positioning and shortlisting readiness.</p><ul><li>Resume structure and clarity</li><li>Impact-oriented accomplishments</li><li>LinkedIn positioning</li><li>Role and job-description alignment</li><li>ATS considerations</li></ul><a class="service-link" href="https://topmate.io/swarn_ks" target="_blank" rel="noopener">Book a review →</a></article>
+          <article class="surface service"><span class="num">02</span><h3>Career Transition & Positioning</h3><p>For moves across industries, roles, countries, seniority levels or company types.</p><ul><li>Current-to-target positioning</li><li>Transferable skills</li><li>Career narrative</li><li>Resume + LinkedIn gap analysis</li><li>Application strategy</li></ul><a class="service-link" href="https://topmate.io/swarn_ks" target="_blank" rel="noopener">Book a career review →</a></article>
+          <article class="surface service"><span class="num">03</span><h3>Software Engineering Interview Prep</h3><p>Structured preparation for software engineers targeting strong product companies, including professionals moving from service-based organizations.</p><ul><li>Coding / DSA strategy</li><li>System design preparation</li><li>Project and technical-depth discussions</li><li>Behavioral and impact stories</li><li>Preparation planning</li></ul><a class="service-link" href="https://topmate.io/swarn_ks" target="_blank" rel="noopener">Book interview prep →</a></article>
+          <article class="surface service"><span class="num">04</span><h3>Technical Mock Interview</h3><p>A focused mock interview based on your target role and level, followed by direct, actionable feedback.</p><ul><li>60-minute focused session</li><li>Real-time problem discussion</li><li>Communication feedback</li><li>Technical feedback</li><li>Prioritized next steps</li></ul><a class="service-link" href="https://topmate.io/swarn_ks" target="_blank" rel="noopener">Book a mock interview →</a></article>
         </div>
+      </div>
     </section>
 
-    <section id="awards">
-        <div class="container">
-            <h2 class="section-title">Awards & Recognition</h2>
-            <div class="awards-grid">
-                <div class="award-card">
-                    <h3>Qualcomm Impact Award</h3>
-                    <p class="company">WLAN Host Team</p>
-                    <p class="date">May 2021</p>
-                    <p>Recognized for exceptional work in creating Qualcomm's open-source Wi-Fi service running parallel to Wi-Fi service. This innovation enabled propagating changes via QtiWifiService route without requiring modifications to Wi-Fi AOSP service.</p>
-                    <p style="margin-top: 1rem;"><a href="https://github.com/quic/wifi-commonsys/tree/android-v-latest" target="_blank" style="color: #667eea; text-decoration: underline;">View on GitHub →</a></p>
-                </div>
-
-                <div class="award-card">
-                    <h3>College Topper</h3>
-                    <p class="company">Senior Secondary (Science Stream)</p>
-                    <p class="date">2013</p>
-                    <p>Achieved top academic performance in the Science stream during senior secondary education.</p>
-                </div>
-            </div>
+    <section>
+      <div class="wrap">
+        <div class="section-kicker">Who I Work With</div><h2 class="section-title">Different stages. Same need for clear positioning.</h2>
+        <div class="audience">
+          <div class="surface"><h3>Early Career</h3><p>Graduates positioning internships, projects, education and technical skills.</p></div>
+          <div class="surface"><h3>Mid Career</h3><p>Professionals targeting the next level, a new function or a different industry.</p></div>
+          <div class="surface"><h3>Career Switchers</h3><p>People changing industry, geography, role or company type.</p></div>
+          <div class="surface"><h3>Software Engineers</h3><p>Engineers preparing for product-company interviews and career moves.</p></div>
         </div>
+      </div>
+    </section>
+
+    <section style="background:#fff">
+      <div class="wrap">
+        <div class="section-kicker">Method</div><h2 class="section-title">How I approach a review.</h2>
+        <div class="method">
+          <article class="surface step"><span>1</span><h3>Understand where you are</h3><p>Your current experience, responsibilities, strengths and career trajectory.</p></article>
+          <article class="surface step"><span>2</span><h3>Understand where you're going</h3><p>The actual roles, companies and job descriptions you want to target.</p></article>
+          <article class="surface step"><span>3</span><h3>Find the gap</h3><p>What your profile communicates today versus what the target opportunity requires.</p></article>
+          <article class="surface step"><span>4</span><h3>Make it actionable</h3><p>Specific changes and priorities instead of generic templates or one-size-fits-all advice.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-kicker">Common Challenges</div><h2 class="section-title">Does any of this sound familiar?</h2>
+        <div class="problems">
+          <div class="quote">I have experience, but I'm not getting interview calls.</div>
+          <div class="quote">Recruiters keep seeing me in my current industry, but I want to switch.</div>
+          <div class="quote">I'm applying overseas and don't know whether my profile is positioned correctly.</div>
+          <div class="quote">I have several years of experience but struggle to communicate my impact.</div>
+          <div class="quote">I'm trying to move from a service company into a strong product organization.</div>
+          <div class="quote">I'm graduating and don't know which experiences recruiters will value most.</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background:#fff">
+      <div class="wrap">
+        <div class="section-kicker">Expectations</div><h2 class="section-title">Clear scope, practical feedback.</h2>
+        <div class="expect-grid">
+          <div class="surface expect"><h3>What I can help with</h3><ul class="checks"><li>Resume and LinkedIn positioning</li><li>Communicating accomplishments and impact</li><li>Target-role and job-description alignment</li><li>Career-transition framing</li><li>Software engineering interview preparation</li><li>Structured second opinions on job-search strategy</li></ul></div>
+          <div class="surface expect"><h3>What I don't promise</h3><ul class="crosses"><li>Guaranteed interviews or job offers</li><li>Guaranteed referrals to any employer</li><li>Recruiter access or influence over hiring decisions</li><li>Immigration, legal or visa advice</li><li>Specialist recruiting expertise in every industry or country</li><li>Fabricating experience, metrics or credentials</li></ul></div>
+        </div>
+      </div>
     </section>
 
     <section id="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="icon">📧</div>
-                    <h3>Email</h3>
-                    <a href="mailto:swarnsinghnits@gmail.com">swarnsinghnits@gmail.com</a>
-                </div>
-                <div class="contact-card">
-                    <div class="icon">💼</div>
-                    <h3>LinkedIn</h3>
-                    <a href="https://linkedin.com/in/swarnsinghnits-950115" target="_blank">linkedin.com/in/swarnsinghnits-950115</a>
-                </div>
-                <div class="contact-card">
-                    <div class="icon">📱</div>
-                    <h3>Phone</h3>
-                    <a href="tel:+918471830469">+91-8471830469</a>
-                </div>
-                <div class="contact-card">
-                    <div class="icon">📍</div>
-                    <h3>Location</h3>
-                    <p style="color: #a0a0a0;">Hyderabad, India</p>
-                </div>
-            </div>
+      <div class="wrap">
+        <div class="cta">
+          <h2>Ready for a second opinion?</h2>
+          <p>Tell me where you are today, where you're trying to go next, and what's not working. Choose a session on Topmate and we'll take it from there.</p>
+          <div class="actions" style="justify-content:center">
+            <a class="btn btn-secondary" href="https://topmate.io/swarn_ks" target="_blank" rel="noopener">Book a 1:1 Session</a>
+            <a class="btn" style="color:#fff;border-color:#87aaff" href="mailto:swarnsinghnits@gmail.com">Email Me</a>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <p>&copy; 2025 Swarn Kumar Singh. Crafted with passion and code.</p>
-    </footer>
+  <footer>
+    <div class="wrap footer-row">
+      <div><strong>Swarn Kumar Singh</strong><div class="small">Senior Software Engineer · Hyderabad, India</div></div>
+      <div class="socials"><a href="https://linkedin.com/in/swarnsinghnits-950115" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/swarnsinghnits" target="_blank" rel="noopener">GitHub</a><a href="mailto:swarnsinghnits@gmail.com">Email</a><a href="https://topmate.io/swarn_ks" target="_blank" rel="noopener">Topmate</a></div>
+      <div class="small">© 2026 Swarn Kumar Singh</div>
+    </div>
+  </footer>
 </body>
 </html>
